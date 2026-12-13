@@ -1,0 +1,10 @@
+site,group,name,units,radius_m,bearing,lon,lat,tile,pixel_x,pixel_y,rgba,band_m,flag
+W-01,conventional,宅田町第1団地,86,0,0,136.8977114,37.3851998,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28844/12710.png,187,70,"(0, 0, 0, 0)",unknown,
+W-02,conventional,河井町第4団地,39,0,0,136.9085205,37.3899545,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12709.png,183,187,"(0, 0, 0, 0)",unknown,
+W-05,conventional,三井町第2団地,20,0,0,136.9022438,37.3155781,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12718.png,37,63,"(255, 216, 192, 255)",0.5-3,0
+W-04,town,鳳至町第1団地,107,0,0,136.895568,37.396195,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28844/12709.png,137,4,"(255, 216, 192, 255)",0.5-3,0
+W-08-1,town,町野町第2団地,70,0,0,137.0776527,37.4387246,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28861/12704.png,28,36,"(255, 216, 192, 255)",0.5-3,0
+W-12,town,七浦第1団地,44,0,0,136.750049,37.3426955,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28831/12715.png,75,37,unavailable,unknown,
+W-41-1,control,山岸町第2団地,62,0,0,136.9058008,37.3831264,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,120,131,"(255, 183, 183, 255)",3-5,1
+W-41-2,control,山岸町第2団地,57,0,0,136.9058683,37.38268,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,121,144,"(255, 183, 183, 255)",3-5,1
+W-41-3,control,山岸町第2団地,56,0,0,136.904904,37.3831043,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,99,132,"(255, 183, 183, 255)",3-5,1

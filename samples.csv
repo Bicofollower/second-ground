@@ -1,0 +1,154 @@
+site,group,name,units,radius_m,bearing,lon,lat,tile,pixel_x,pixel_y,rgba,band_m,flag
+W-01,conventional,宅田町第1団地,86,0,0,136.8977114,37.3851998,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28844/12710.png,187,70,"(0, 0, 0, 0)",unknown,
+W-01,conventional,宅田町第1団地,86,50,0,136.8977114,37.3856503,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28844/12710.png,187,57,"(0, 0, 0, 0)",unknown,
+W-01,conventional,宅田町第1団地,86,50,45,136.8981106,37.3855184,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28844/12710.png,197,61,"(0, 0, 0, 0)",unknown,
+W-01,conventional,宅田町第1団地,86,50,90,136.898276,37.3851998,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28844/12710.png,201,70,"(0, 0, 0, 0)",unknown,
+W-01,conventional,宅田町第1団地,86,50,135,136.8981106,37.3848812,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28844/12710.png,197,80,"(0, 0, 0, 0)",unknown,
+W-01,conventional,宅田町第1団地,86,50,180,136.8977114,37.3847493,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28844/12710.png,187,84,"(0, 0, 0, 0)",unknown,
+W-01,conventional,宅田町第1団地,86,50,225,136.8973122,37.3848812,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28844/12710.png,178,80,"(0, 0, 0, 0)",unknown,
+W-01,conventional,宅田町第1団地,86,50,270,136.8971468,37.3851998,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28844/12710.png,174,70,"(0, 0, 0, 0)",unknown,
+W-01,conventional,宅田町第1団地,86,50,315,136.8973122,37.3855184,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28844/12710.png,178,61,"(0, 0, 0, 0)",unknown,
+W-01,conventional,宅田町第1団地,86,100,0,136.8977114,37.3861008,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28844/12710.png,187,44,"(0, 0, 0, 0)",unknown,
+W-01,conventional,宅田町第1団地,86,100,45,136.8985098,37.3858369,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28844/12710.png,206,52,"(0, 0, 0, 0)",unknown,
+W-01,conventional,宅田町第1団地,86,100,90,136.8988405,37.3851998,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28844/12710.png,214,70,"(0, 0, 0, 0)",unknown,
+W-01,conventional,宅田町第1団地,86,100,135,136.8985098,37.3845627,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28844/12710.png,206,89,"(0, 0, 0, 0)",unknown,
+W-01,conventional,宅田町第1団地,86,100,180,136.8977114,37.3842988,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28844/12710.png,187,97,"(0, 0, 0, 0)",unknown,
+W-01,conventional,宅田町第1団地,86,100,225,136.8969129,37.3845627,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28844/12710.png,169,89,"(0, 0, 0, 0)",unknown,
+W-01,conventional,宅田町第1団地,86,100,270,136.8965822,37.3851998,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28844/12710.png,161,70,"(0, 0, 0, 0)",unknown,
+W-01,conventional,宅田町第1団地,86,100,315,136.8969129,37.3858369,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28844/12710.png,169,52,"(0, 0, 0, 0)",unknown,
+W-02,conventional,河井町第4団地,39,0,0,136.9085205,37.3899545,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12709.png,183,187,"(0, 0, 0, 0)",unknown,
+W-02,conventional,河井町第4団地,39,50,0,136.9085205,37.390405,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12709.png,183,174,"(0, 0, 0, 0)",unknown,
+W-02,conventional,河井町第4団地,39,50,45,136.9089198,37.390273,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12709.png,193,178,"(0, 0, 0, 0)",unknown,
+W-02,conventional,河井町第4団地,39,50,90,136.9090851,37.3899545,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12709.png,196,187,"(0, 0, 0, 0)",unknown,
+W-02,conventional,河井町第4団地,39,50,135,136.9089198,37.3896359,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12709.png,193,196,"(0, 0, 0, 0)",unknown,
+W-02,conventional,河井町第4団地,39,50,180,136.9085205,37.389504,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12709.png,183,200,"(0, 0, 0, 0)",unknown,
+W-02,conventional,河井町第4団地,39,50,225,136.9081213,37.3896359,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12709.png,174,196,"(0, 0, 0, 0)",unknown,
+W-02,conventional,河井町第4団地,39,50,270,136.9079559,37.3899545,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12709.png,170,187,"(0, 0, 0, 0)",unknown,
+W-02,conventional,河井町第4団地,39,50,315,136.9081213,37.390273,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12709.png,174,178,"(0, 0, 0, 0)",unknown,
+W-02,conventional,河井町第4団地,39,100,0,136.9085205,37.3908555,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12709.png,183,161,"(0, 0, 0, 0)",unknown,
+W-02,conventional,河井町第4団地,39,100,45,136.909319,37.3905916,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12709.png,202,168,"(0, 0, 0, 0)",unknown,
+W-02,conventional,河井町第4団地,39,100,90,136.9096498,37.3899545,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12709.png,210,187,"(0, 0, 0, 0)",unknown,
+W-02,conventional,河井町第4団地,39,100,135,136.909319,37.3893174,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12709.png,202,206,"(0, 0, 0, 0)",unknown,
+W-02,conventional,河井町第4団地,39,100,180,136.9085205,37.3890535,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12709.png,183,213,"(0, 0, 0, 0)",unknown,
+W-02,conventional,河井町第4団地,39,100,225,136.907722,37.3893174,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12709.png,165,206,"(0, 0, 0, 0)",unknown,
+W-02,conventional,河井町第4団地,39,100,270,136.9073913,37.3899545,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12709.png,157,187,"(0, 0, 0, 0)",unknown,
+W-02,conventional,河井町第4団地,39,100,315,136.907722,37.3905916,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12709.png,165,168,"(0, 0, 0, 0)",unknown,
+W-05,conventional,三井町第2団地,20,0,0,136.9022438,37.3155781,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12718.png,37,63,"(255, 216, 192, 255)",0.5-3,0
+W-05,conventional,三井町第2団地,20,50,0,136.9022438,37.3160286,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12718.png,37,50,"(255, 216, 192, 255)",0.5-3,0
+W-05,conventional,三井町第2団地,20,50,45,136.9026427,37.3158966,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12718.png,46,54,"(0, 0, 0, 0)",unknown,
+W-05,conventional,三井町第2団地,20,50,90,136.9028079,37.3155781,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12718.png,50,63,"(0, 0, 0, 0)",unknown,
+W-05,conventional,三井町第2団地,20,50,135,136.9026427,37.3152595,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12718.png,46,73,"(0, 0, 0, 0)",unknown,
+W-05,conventional,三井町第2団地,20,50,180,136.9022438,37.3151276,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12718.png,37,76,"(247, 245, 169, 255)",<0.5,0
+W-05,conventional,三井町第2団地,20,50,225,136.9018449,37.3152595,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12718.png,28,73,"(255, 216, 192, 255)",0.5-3,0
+W-05,conventional,三井町第2団地,20,50,270,136.9016797,37.3155781,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12718.png,24,63,"(255, 216, 192, 255)",0.5-3,0
+W-05,conventional,三井町第2団地,20,50,315,136.9018449,37.3158966,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12718.png,28,54,"(255, 216, 192, 255)",0.5-3,0
+W-05,conventional,三井町第2団地,20,100,0,136.9022438,37.3164791,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12718.png,37,37,"(255, 216, 192, 255)",0.5-3,0
+W-05,conventional,三井町第2団地,20,100,45,136.9030415,37.3162152,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12718.png,56,45,"(0, 0, 0, 0)",unknown,
+W-05,conventional,三井町第2団地,20,100,90,136.9033719,37.3155781,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12718.png,63,63,"(0, 0, 0, 0)",unknown,
+W-05,conventional,三井町第2団地,20,100,135,136.9030415,37.3149409,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12718.png,56,82,"(0, 0, 0, 0)",unknown,
+W-05,conventional,三井町第2団地,20,100,180,136.9022438,37.314677,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12718.png,37,90,"(0, 0, 0, 0)",unknown,
+W-05,conventional,三井町第2団地,20,100,225,136.9014461,37.3149409,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12718.png,18,82,"(255, 216, 192, 255)",0.5-3,0
+W-05,conventional,三井町第2団地,20,100,270,136.9011157,37.3155781,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12718.png,11,63,"(0, 0, 0, 0)",unknown,
+W-05,conventional,三井町第2団地,20,100,315,136.9014461,37.3162152,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12718.png,18,45,"(255, 216, 192, 255)",0.5-3,0
+W-04,town,鳳至町第1団地,107,0,0,136.895568,37.396195,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28844/12709.png,137,4,"(255, 216, 192, 255)",0.5-3,0
+W-04,town,鳳至町第1団地,107,50,0,136.895568,37.3966455,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28844/12708.png,137,247,"(255, 216, 192, 255)",0.5-3,0
+W-04,town,鳳至町第1団地,107,50,45,136.8959673,37.3965136,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28844/12708.png,147,251,"(255, 216, 192, 255)",0.5-3,0
+W-04,town,鳳至町第1団地,107,50,90,136.8961326,37.396195,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28844/12709.png,151,4,"(255, 216, 192, 255)",0.5-3,0
+W-04,town,鳳至町第1団地,107,50,135,136.8959673,37.3958765,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28844/12709.png,147,13,"(255, 216, 192, 255)",0.5-3,0
+W-04,town,鳳至町第1団地,107,50,180,136.895568,37.3957445,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28844/12709.png,137,17,"(255, 216, 192, 255)",0.5-3,0
+W-04,town,鳳至町第1団地,107,50,225,136.8951687,37.3958765,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28844/12709.png,128,13,"(247, 245, 169, 255)",<0.5,0
+W-04,town,鳳至町第1団地,107,50,270,136.8950033,37.396195,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28844/12709.png,124,4,"(255, 216, 192, 255)",0.5-3,0
+W-04,town,鳳至町第1団地,107,50,315,136.8951687,37.3965136,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28844/12708.png,128,251,"(255, 216, 192, 255)",0.5-3,0
+W-04,town,鳳至町第1団地,107,100,0,136.895568,37.3970961,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28844/12708.png,137,234,"(0, 0, 0, 0)",unknown,
+W-04,town,鳳至町第1団地,107,100,45,136.8963665,37.3968321,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28844/12708.png,156,241,"(255, 216, 192, 255)",0.5-3,0
+W-04,town,鳳至町第1団地,107,100,90,136.8966973,37.396195,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28844/12709.png,164,4,"(255, 216, 192, 255)",0.5-3,0
+W-04,town,鳳至町第1団地,107,100,135,136.8963665,37.3955579,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28844/12709.png,156,23,"(255, 216, 192, 255)",0.5-3,0
+W-04,town,鳳至町第1団地,107,100,180,136.895568,37.395294,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28844/12709.png,137,30,"(255, 216, 192, 255)",0.5-3,0
+W-04,town,鳳至町第1団地,107,100,225,136.8947694,37.3955579,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28844/12709.png,119,23,"(247, 245, 169, 255)",<0.5,0
+W-04,town,鳳至町第1団地,107,100,270,136.8944386,37.396195,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28844/12709.png,111,4,"(0, 0, 0, 0)",unknown,
+W-04,town,鳳至町第1団地,107,100,315,136.8947694,37.3968321,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28844/12708.png,119,241,"(0, 0, 0, 0)",unknown,
+W-08-1,town,町野町第2団地,70,0,0,137.0776527,37.4387246,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28861/12704.png,28,36,"(255, 216, 192, 255)",0.5-3,0
+W-08-1,town,町野町第2団地,70,50,0,137.0776527,37.4391751,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28861/12704.png,28,23,"(255, 216, 192, 255)",0.5-3,0
+W-08-1,town,町野町第2団地,70,50,45,137.0780522,37.4390432,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28861/12704.png,38,27,"(255, 216, 192, 255)",0.5-3,0
+W-08-1,town,町野町第2団地,70,50,90,137.0782177,37.4387246,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28861/12704.png,41,36,"(255, 216, 192, 255)",0.5-3,0
+W-08-1,town,町野町第2団地,70,50,135,137.0780522,37.438406,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28861/12704.png,38,46,"(255, 216, 192, 255)",0.5-3,0
+W-08-1,town,町野町第2団地,70,50,180,137.0776527,37.4382741,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28861/12704.png,28,49,"(255, 216, 192, 255)",0.5-3,0
+W-08-1,town,町野町第2団地,70,50,225,137.0772532,37.438406,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28861/12704.png,19,46,"(255, 216, 192, 255)",0.5-3,0
+W-08-1,town,町野町第2団地,70,50,270,137.0770877,37.4387246,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28861/12704.png,15,36,"(255, 216, 192, 255)",0.5-3,0
+W-08-1,town,町野町第2団地,70,50,315,137.0772532,37.4390432,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28861/12704.png,19,27,"(255, 216, 192, 255)",0.5-3,0
+W-08-1,town,町野町第2団地,70,100,0,137.0776527,37.4396256,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28861/12704.png,28,10,"(255, 216, 192, 255)",0.5-3,0
+W-08-1,town,町野町第2団地,70,100,45,137.0784517,37.4393617,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28861/12704.png,47,17,"(0, 0, 0, 0)",unknown,
+W-08-1,town,町野町第2団地,70,100,90,137.0787827,37.4387246,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28861/12704.png,55,36,"(0, 0, 0, 0)",unknown,
+W-08-1,town,町野町第2団地,70,100,135,137.0784517,37.4380875,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28861/12704.png,47,55,"(255, 216, 192, 255)",0.5-3,0
+W-08-1,town,町野町第2団地,70,100,180,137.0776527,37.4378236,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28861/12704.png,28,63,"(255, 216, 192, 255)",0.5-3,0
+W-08-1,town,町野町第2団地,70,100,225,137.0768537,37.4380875,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28861/12704.png,10,55,"(255, 216, 192, 255)",0.5-3,0
+W-08-1,town,町野町第2団地,70,100,270,137.0765227,37.4387246,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28861/12704.png,2,36,"(255, 216, 192, 255)",0.5-3,0
+W-08-1,town,町野町第2団地,70,100,315,137.0768537,37.4393617,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28861/12704.png,10,17,"(255, 216, 192, 255)",0.5-3,0
+W-12,town,七浦第1団地,44,0,0,136.750049,37.3426955,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28831/12715.png,75,37,unavailable,unknown,
+W-12,town,七浦第1団地,44,50,0,136.750049,37.343146,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28831/12715.png,75,23,unavailable,unknown,
+W-12,town,七浦第1団地,44,50,45,136.750448,37.3430141,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28831/12715.png,84,27,unavailable,unknown,
+W-12,town,七浦第1団地,44,50,90,136.7506132,37.3426955,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28831/12715.png,88,37,unavailable,unknown,
+W-12,town,七浦第1団地,44,50,135,136.750448,37.342377,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28831/12715.png,84,46,unavailable,unknown,
+W-12,town,七浦第1団地,44,50,180,136.750049,37.342245,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28831/12715.png,75,50,unavailable,unknown,
+W-12,town,七浦第1団地,44,50,225,136.74965,37.342377,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28831/12715.png,65,46,unavailable,unknown,
+W-12,town,七浦第1団地,44,50,270,136.7494847,37.3426955,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28831/12715.png,61,37,unavailable,unknown,
+W-12,town,七浦第1団地,44,50,315,136.74965,37.3430141,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28831/12715.png,65,27,unavailable,unknown,
+W-12,town,七浦第1団地,44,100,0,136.750049,37.3435965,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28831/12715.png,75,10,unavailable,unknown,
+W-12,town,七浦第1団地,44,100,45,136.750847,37.3433326,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28831/12715.png,93,18,unavailable,unknown,
+W-12,town,七浦第1団地,44,100,90,136.7511775,37.3426955,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28831/12715.png,101,37,unavailable,unknown,
+W-12,town,七浦第1団地,44,100,135,136.7508469,37.3420584,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28831/12715.png,93,55,unavailable,unknown,
+W-12,town,七浦第1団地,44,100,180,136.750049,37.3417945,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28831/12715.png,75,63,unavailable,unknown,
+W-12,town,七浦第1団地,44,100,225,136.749251,37.3420584,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28831/12715.png,56,55,unavailable,unknown,
+W-12,town,七浦第1団地,44,100,270,136.7489204,37.3426955,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28831/12715.png,48,37,unavailable,unknown,
+W-12,town,七浦第1団地,44,100,315,136.749251,37.3433326,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28831/12715.png,56,18,unavailable,unknown,
+W-41-1,control,山岸町第2団地,62,0,0,136.9058008,37.3831264,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,120,131,"(255, 183, 183, 255)",3-5,1
+W-41-1,control,山岸町第2団地,62,50,0,136.9058008,37.3835769,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,120,118,"(255, 216, 192, 255)",0.5-3,0
+W-41-1,control,山岸町第2団地,62,50,45,136.9062,37.3834449,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,129,122,"(255, 183, 183, 255)",3-5,1
+W-41-1,control,山岸町第2団地,62,50,90,136.9063654,37.3831264,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,133,131,"(255, 183, 183, 255)",3-5,1
+W-41-1,control,山岸町第2団地,62,50,135,136.9062,37.3828078,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,129,141,"(255, 183, 183, 255)",3-5,1
+W-41-1,control,山岸町第2団地,62,50,180,136.9058008,37.3826758,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,120,144,"(255, 183, 183, 255)",3-5,1
+W-41-1,control,山岸町第2団地,62,50,225,136.9054016,37.3828078,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,111,141,"(255, 183, 183, 255)",3-5,1
+W-41-1,control,山岸町第2団地,62,50,270,136.9052362,37.3831264,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,107,131,"(255, 183, 183, 255)",3-5,1
+W-41-1,control,山岸町第2団地,62,50,315,136.9054016,37.3834449,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,111,122,"(255, 183, 183, 255)",3-5,1
+W-41-1,control,山岸町第2団地,62,100,0,136.9058008,37.3840274,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,120,105,"(255, 216, 192, 255)",0.5-3,0
+W-41-1,control,山岸町第2団地,62,100,45,136.9065992,37.3837635,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,138,113,"(0, 0, 0, 0)",unknown,
+W-41-1,control,山岸町第2団地,62,100,90,136.9069299,37.3831264,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,146,131,"(0, 0, 0, 0)",unknown,
+W-41-1,control,山岸町第2団地,62,100,135,136.9065992,37.3824892,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,138,150,"(0, 0, 0, 0)",unknown,
+W-41-1,control,山岸町第2団地,62,100,180,136.9058008,37.3822253,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,120,158,"(255, 216, 192, 255)",0.5-3,0
+W-41-1,control,山岸町第2団地,62,100,225,136.9050024,37.3824892,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,101,150,"(255, 216, 192, 255)",0.5-3,0
+W-41-1,control,山岸町第2団地,62,100,270,136.9046717,37.3831264,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,94,131,"(255, 183, 183, 255)",3-5,1
+W-41-1,control,山岸町第2団地,62,100,315,136.9050024,37.3837635,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,101,113,"(255, 216, 192, 255)",0.5-3,0
+W-41-2,control,山岸町第2団地,57,0,0,136.9058683,37.38268,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,121,144,"(255, 183, 183, 255)",3-5,1
+W-41-2,control,山岸町第2団地,57,50,0,136.9058683,37.3831305,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,121,131,"(255, 183, 183, 255)",3-5,1
+W-41-2,control,山岸町第2団地,57,50,45,136.9062676,37.3829985,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,131,135,"(255, 183, 183, 255)",3-5,1
+W-41-2,control,山岸町第2団地,57,50,90,136.9064329,37.38268,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,135,144,"(255, 216, 192, 255)",0.5-3,0
+W-41-2,control,山岸町第2団地,57,50,135,136.9062676,37.3823614,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,131,154,"(255, 183, 183, 255)",3-5,1
+W-41-2,control,山岸町第2団地,57,50,180,136.9058683,37.3822295,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,121,158,"(255, 216, 192, 255)",0.5-3,0
+W-41-2,control,山岸町第2団地,57,50,225,136.9054691,37.3823614,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,112,154,"(255, 216, 192, 255)",0.5-3,0
+W-41-2,control,山岸町第2団地,57,50,270,136.9053038,37.38268,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,108,144,"(255, 183, 183, 255)",3-5,1
+W-41-2,control,山岸町第2団地,57,50,315,136.9054691,37.3829985,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,112,135,"(255, 183, 183, 255)",3-5,1
+W-41-2,control,山岸町第2団地,57,100,0,136.9058683,37.383581,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,121,118,"(255, 216, 192, 255)",0.5-3,0
+W-41-2,control,山岸町第2団地,57,100,45,136.9066668,37.3833171,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,140,126,"(0, 0, 0, 0)",unknown,
+W-41-2,control,山岸町第2団地,57,100,90,136.9069975,37.38268,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,148,144,"(0, 0, 0, 0)",unknown,
+W-41-2,control,山岸町第2団地,57,100,135,136.9066668,37.3820428,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,140,163,"(0, 0, 0, 0)",unknown,
+W-41-2,control,山岸町第2団地,57,100,180,136.9058683,37.3817789,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,121,171,"(255, 183, 183, 255)",3-5,1
+W-41-2,control,山岸町第2団地,57,100,225,136.9050699,37.3820428,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,103,163,"(255, 183, 183, 255)",3-5,1
+W-41-2,control,山岸町第2団地,57,100,270,136.9047392,37.38268,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,95,144,"(255, 183, 183, 255)",3-5,1
+W-41-2,control,山岸町第2団地,57,100,315,136.9050699,37.3833171,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,103,126,"(255, 183, 183, 255)",3-5,1
+W-41-3,control,山岸町第2団地,56,0,0,136.904904,37.3831043,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,99,132,"(255, 183, 183, 255)",3-5,1
+W-41-3,control,山岸町第2団地,56,50,0,136.904904,37.3835548,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,99,119,"(255, 216, 192, 255)",0.5-3,0
+W-41-3,control,山岸町第2団地,56,50,45,136.9053032,37.3834229,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,108,123,"(255, 183, 183, 255)",3-5,1
+W-41-3,control,山岸町第2団地,56,50,90,136.9054686,37.3831043,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,112,132,"(255, 183, 183, 255)",3-5,1
+W-41-3,control,山岸町第2団地,56,50,135,136.9053032,37.3827857,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,108,141,"(255, 183, 183, 255)",3-5,1
+W-41-3,control,山岸町第2団地,56,50,180,136.904904,37.3826538,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,99,145,"(255, 183, 183, 255)",3-5,1
+W-41-3,control,山岸町第2団地,56,50,225,136.9045048,37.3827857,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,90,141,"(255, 183, 183, 255)",3-5,1
+W-41-3,control,山岸町第2団地,56,50,270,136.9043395,37.3831043,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,86,132,"(255, 183, 183, 255)",3-5,1
+W-41-3,control,山岸町第2団地,56,50,315,136.9045048,37.3834229,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,90,123,"(255, 183, 183, 255)",3-5,1
+W-41-3,control,山岸町第2団地,56,100,0,136.904904,37.3840053,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,99,105,"(255, 216, 192, 255)",0.5-3,0
+W-41-3,control,山岸町第2団地,56,100,45,136.9057025,37.3837414,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,118,113,"(255, 216, 192, 255)",0.5-3,0
+W-41-3,control,山岸町第2団地,56,100,90,136.9060332,37.3831043,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,125,132,"(255, 183, 183, 255)",3-5,1
+W-41-3,control,山岸町第2団地,56,100,135,136.9057024,37.3824672,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,118,151,"(255, 183, 183, 255)",3-5,1
+W-41-3,control,山岸町第2団地,56,100,180,136.904904,37.3822033,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,99,158,"(255, 216, 192, 255)",0.5-3,0
+W-41-3,control,山岸町第2団地,56,100,225,136.9041056,37.3824672,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,80,151,"(255, 183, 183, 255)",3-5,1
+W-41-3,control,山岸町第2団地,56,100,270,136.9037749,37.3831043,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,73,132,"(255, 183, 183, 255)",3-5,1
+W-41-3,control,山岸町第2団地,56,100,315,136.9041056,37.3837414,https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/15/28845/12710.png,80,113,"(255, 216, 192, 255)",0.5-3,0

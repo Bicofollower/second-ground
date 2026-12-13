@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Ground | Wajima housing atlas</title>
+<link rel="stylesheet" href="leaflet.css"><link rel="stylesheet" href="style.css">
+<script src="leaflet.js" defer></script><script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="37" height="39" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round"><path d="M2 13 19 4l17 9-17 9z"/><path d="m2 20 17 9 17-9M2 27l17 9 17-9"/><path d="m12 13 7-3.5 7 3.5-7 3.5z" fill="currentColor" stroke="none"/></svg>Second Ground</div>
+  <nav><button data-page="atlas" class="active" data-icon="map">Explorer</button><button data-page="compare" data-icon="compare">Compare <span id="saved"></span></button><button data-page="analysis" data-icon="bars">Analysis</button><button data-page="queue" data-icon="list">Review queue</button><button data-page="methods" data-icon="book">Methods</button></nav>
+  <div class="pair utilities"><button id="language" title="Japanese controls · 日本語">JP</button><button id="reportBtn">Report</button><button id="export" class="primary" data-icon="download">Export CSV</button></div>
+</header>
+<div id="loading" role="status">Loading Wajima records…</div>
+<main hidden>
+  <div id="tour" hidden></div>
+  <section id="atlas">
+    <aside>
+      <div class="filters">
+        <small data-icon="pin">ISHIKAWA, JAPAN</small><h1>Wajima City</h1>
+        <p class="intro">Explore flood evidence at temporary housing built after the Noto earthquake.</p>
+        <div id="totals"></div>
+        <button class="primary" id="startTour">Take the 2-minute tour →</button>
+        <button class="investigate" id="newPoint">＋ Investigate a location or CSV</button>
+        <label class="search" data-icon="search"><input id="query" type="search" placeholder="Find a site by name or ID" aria-label="Find a site by name or ID"></label>
+        <div class="pair"><select id="type" aria-label="Housing type"><option value="">All housing types</option><option value="town">Town-development</option><option value="conventional">Conventional</option></select><select id="depth" aria-label="Flood band"><option value="">All flood bands</option><option value="high">3 m or more</option><option value="low">Below 3 m</option><option value="blank">Unclassified</option><option value="history">Flood reported</option><option value="mixed">Mixed samples</option></select></div>
+      </div>
+      <div class="listHead"><b id="count" aria-live="polite"></b><button class="text" id="reset">Reset filters</button></div>
+      <div id="list"></div>
+    </aside>
+    <div class="canvas">
+      <div id="map" aria-label="Map of housing sites in Wajima"></div>
+      <div id="layers" class="float segmented"><button class="active" data-mode="flood" data-icon="water">Flood depth</button><button data-mode="sediment" data-icon="hill">Sediment</button><button data-mode="history" data-icon="time">History</button></div>
+      <div class="float tools"><button id="fit" title="Fit visible sites" aria-label="Fit visible sites" data-icon="focus"></button><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button></div>
+      <div id="legend" class="float"></div>
+      <div id="pickHint" hidden class="float">Click the map to set coordinates. <button id="cancelPick">Cancel</button></div>
+      <div id="detail" class="float" hidden></div>
+    </div>
+  </section>
+  <section id="compare" class="page" hidden></section>
+  <section id="analysis" class="page" hidden></section>
+  <section id="queue" class="page" hidden></section>
+  <section id="methods" class="page" hidden>
+    <small>METHODS & SOURCES</small><h1>What happens after the headlines?</h1>
+    <article id="chronology"><h2>From emergency shelter to long-term housing</h2>
+    <ol><li><b>January 2024</b> · <a href="https://www.asahi.com/ajw/articles/15100662">The Noto earthquake</a> displaces families.</li>
+    <li><b>September 2024</b> · <a href="https://www.pref.ishikawa.lg.jp/saigai/documents/higaihou_21.pdf#page=10">Above-floor flooding</a> is documented at six temporary housing complexes.</li>
+    <li><b>December 2024</b> · Ishikawa reports <a href="https://www.pref.ishikawa.lg.jp/kanri/documents/sumai01_1226.pdf">6,882 earthquake housing units built</a> and flood repairs completed.</li>
+    <li><b>May 2025</b> · The prefecture <a href="https://www.pref.ishikawa.lg.jp/kasen/sinsui-m/documents/07053016.pdf">revises river flood designations</a>. The current map is not a forecast issued before that flood.</li>
+    <li><b>2026</b> · Wajima's <a href="https://www.city.wajima.ishikawa.jp/article/2026032500026/file_contents/file_20264234153657_1.pdf">municipal housing plan</a> includes renovations. Which records need another look?</li></ol>
+    <button class="primary" id="eventView">View the five Wajima records →</button></article>
+    <article><h2>Why Wajima?</h2><p>After the January 2024 Noto Peninsula earthquake, some temporary housing was designed for possible long-term municipal use. In September that year, heavy rain flooded temporary housing. On 1 December 2026, Ishikawa still recorded 9,296 people in constructed earthquake emergency housing across the prefecture. That is not a count of people living in flood zones.</p>
+    <p>Between January–March 2024 and September–November 2026, views of the earthquake article fell by 91.75% in <a href="https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/2024_Noto_earthquake/monthly/20240101/20261130">English</a> and 85.36% in <a href="https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ja.wikipedia.org/all-access/user/能登半島地震_(2024年)/monthly/20240101/20261130">Japanese</a>. These two Wikipedia titles measure readership, not total news coverage. The question that remains: which sites need closer investigation before long-term reuse?</p>
+    <p>Second Ground helps a planner decide which locations and records to check before long-term reuse. It does not certify safety, estimate flooding probabilities or advise residents to relocate.</p>
+    <a href="https://www.pref.ishikawa.lg.jp/fukkyuufukkou/seikatusaikensien/documents/nyuukyojoukyour8-12.pdf">December occupancy table ↗</a> · <a href="https://www.pref.ishikawa.lg.jp/kenju/saigai/r6oukyuukasetsujyuutaku.html">Housing policy ↗</a></article>
+    <article><h2>What we measured</h2><p>Funamoto and Matsumoto compared hazard exposure by construction type across Ishikawa. Here we compare 52 Wajima construction points, grouped into 44 complex names. Conventional housing was generally intended for removal. Town-development housing was intended for potential reuse, not necessarily converted.</p><p>We compare the proportion of classified points in the ≥3 m modeled river flood band with the proportion of original dwelling capacity at those same points. A center is not a building footprint. Transparent pixels and unavailable tiles are unclassified, not zero. Extreme bounds assign all unknowns in each group above or below threshold, not statistical confidence intervals.</p>
+    <p>For each point, eight compass directions at 50 and 100 m test whether the sampled band changes. Mixed means known samples straddle 3 m. A stable label requires complete observations. These are sensitivity checks, not a distribution of location errors.</p>
+    <a href="https://doi.org/10.11361/journalcpij.61.2130">Original paper ↗</a> · <a href="README.md">Technical notes</a></article>
+    <article><h2>History is separate from the model</h2><p>October 2024 reports list six flooded complexes, five in Wajima and one in Suzu. October entries total 222 affected units. The December bulletin reports 218 and completed repairs without allocating the revision. We preserve the October records as dated, complex-level evidence. No listing does not mean no flooding. Current maps may postdate the event and cover different processes.</p><a href="https://www.pref.ishikawa.lg.jp/saigai/documents/higaihou_21.pdf#page=10">October damage table ↗</a> · <a href="https://www.pref.ishikawa.lg.jp/kanri/documents/sumai01_1226.pdf#page=3">December bulletin ↗</a></article>
+    <article><h2>Data and attribution</h2><p>Housing locations: <a href="https://github.com/a-masumura/R06-Noto-Peninsula-EQ-temporary-housing/tree/791165862f4748e926387937b6ddc317a5ca0bc5">a-masumura, Noto emergency housing GIS data</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Filtered, reprojected and enriched with map samples. Coordinates are approximate. <a href="https://www.pref.ishikawa.lg.jp/kenju/saigai/documents/241223_okyukasetsu_jishin_1.pdf">Prefectural inventory ↗</a></p><p>Flood and sediment data: 出典：<a href="https://disaportal.gsi.go.jp/hazardmapportal/hazardmap/copyright/opendata.html">ハザードマップポータルサイト</a> (MLIT/GSI), sampled and processed by Second Ground. Sediment layers: MLIT National Land Numerical Information FY2025. Map display is not an official endorsement. <a href="https://maps.gsi.go.jp/development/ichiran.html">GSI map tiles ↗</a>.</p><p>Terrain: shaded relief derived from <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen elevation tiles</a>, global GMTED2010 and SRTM courtesy of the U.S. Geological Survey; ETOPO1, NOAA. Terrain and place labels are for orientation only. Map engine: <a href="leaflet-LICENSE.txt">Leaflet</a>.</p></article>
+  </section>
+</main>
+<dialog id="evidence"><div class="between"><small>SECOND GROUND · WAJIMA</small><button class="close" aria-label="Close evidence" onclick="this.closest('dialog').close()">×</button></div><div id="evidenceBody"></div></dialog>
+<dialog id="probe"><div class="between"><h2>Investigate locations</h2><button class="close" aria-label="Close investigation" onclick="this.closest('dialog').close()">×</button></div>
+<p>Japan only · exploratory results stay separate from the 52 Wajima records. Use public locations only. The file stays local; tile requests reveal approximate areas to GSI.</p>
+<div class="actions"><button id="pick">Choose on map</button><button id="examplePoint">Use W-44 coordinates</button></div>
+<label>Coordinates or simple CSV · up to 20 locations<input id="upload" type="file" accept=".csv,text/csv"></label>
+<textarea id="points" spellcheck="false" rows="5" aria-label="Coordinates or CSV" placeholder="lat,lon,units&#10;37.3780419,136.8839087,91"></textarea>
+<p>Columns: lat,lon,units (units optional). Decimal degrees, no thousands separators. Optional header.</p>
+<button class="primary" id="runProbe">Check locations</button><p id="progress" role="status"></p><div id="probeResults"></div></dialog>
+<dialog id="report"><div class="between noPrint"><button id="print" class="primary">Print / Save PDF</button><button id="copyReport">Copy report</button><button class="close" aria-label="Close report" onclick="this.closest('dialog').close()">×</button></div><div id="paper"></div></dialog>
+<dialog id="layerDialog"><div class="between"><h2>Live map overlays</h2><button class="close" aria-label="Close layers" onclick="this.closest('dialog').close()">×</button></div><p>Official GSI colors are separate from site markers. Blank areas do not imply safety.</p><div id="overlayOptions"></div><label>Overlay opacity<input type="range" min="10" max="100" value="70" id="opacity"></label><p id="layerInfo" role="status"></p><a href="https://disaportal.gsi.go.jp/hazardmapportal/hazardmap/copyright/opendata.html" target="_blank" rel="noopener">Layer legends and sources ↗</a></dialog>
+<dialog id="csv" aria-labelledby="csvTitle"><div class="between"><h2 id="csvTitle">Export CSV</h2><button class="close" aria-label="Close export" onclick="this.closest('dialog').close()">×</button></div>
+<p id="csvInfo"></p><textarea readonly id="preview" aria-label="CSV data"></textarea><p>If downloads are blocked, copy the CSV or select the text above manually.</p>
+<div class="pair"><button id="copy">Copy CSV</button><button class="primary" id="saveFile">Download CSV</button></div><p id="feedback" role="status"></p></dialog>
+</body></html>
