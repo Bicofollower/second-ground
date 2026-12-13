@@ -277,20 +277,58 @@ function go(target){
   $('export').title={atlas:'Export filtered sites',methods:'Export all sites',compare:'Export compared sites',queue:'Export filtered complexes',analysis:'Export comparison results'}[target];
 }
 function initMap(){
-  map=L.map('map',{zoomControl:false,zoomSnap:0.25,minZoom:9,maxZoom:18,attributionControl:true,maxBounds:[[37.02,136.51],[37.64,137.34]]});
+  map=L.map('map',{zoomControl:false,zoomSnap:1,minZoom:9,maxZoom:18,attributionControl:true,maxBounds:[[37.02,136.51],[37.64,137.34]]});
   map.attributionControl.setPrefix(false);
   const corner=(x,y)=>map.unproject([x*256,y*256],12);
-  L.imageOverlay('terrain.jpg',[corner(3601,1586),corner(3609,1592)],{attribution:'Terrain: USGS / NOAA · Mapzen'}).addTo(map);
+  // Leaflet's default image pane sits ABOVE tiles. Relief is only a low-zoom fallback.
+  map.createPane('relief').style.zIndex='150';
+  const terrain=L.imageOverlay('terrain.jpg',[corner(3601,1586),corner(3609,1592)],{pane:'relief',className:'relief',attribution:'Terrain: USGS / NOAA · Mapzen'});
+  const status=L.control({position:'bottomright'});
+  status.onAdd=()=>L.DomUtil.create('button','baseStatus');status.addTo(map);
+  const note=status.getContainer();note.hidden=true;note.setAttribute('role','status');
+  function fallback(){
+    const overview=map.getZoom()<=13;
+    if(overview&&!map.hasLayer(terrain))terrain.addTo(map);
+    if(!overview)terrain.remove();
+    $('map').classList.toggle('streetZoom',!overview);
+    updateStatus();
+  }
+  const failures=new Map();
+  function updateStatus(){
+    const viewport=map.getPixelBounds();
+    let missing=false;
+    for(const {x,y,z} of failures.values()){
+      if(z===map.getZoom()&&viewport.overlaps(L.bounds([x*256,y*256],[(x+1)*256,(y+1)*256])))missing=true;
+    }
+    note.hidden=!missing;
+    note.textContent=map.getZoom()>13?'Street map incomplete · Retry':'Overview only · Retry map';
+  }
   map.attributionControl.addAttribution('<a href="https://github.com/a-masumura/R06-Noto-Peninsula-EQ-temporary-housing">a-masumura</a> · MLIT/GSI · Leaflet');
-  live=L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png',{attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html">国土地理院</a>',opacity:.65,maxZoom:18});
+  live=L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png',{attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html">国土地理院</a>',opacity:1,maxZoom:18,zIndex:1});
   overlay=L.tileLayer('https://disaportaldata.gsi.go.jp/raster/01_flood_l2_shinsuishin_data/{z}/{x}/{y}.png',{maxNativeZoom:17,maxZoom:18,opacity:.8,attribution:'<a href="https://disaportal.gsi.go.jp/maps/">ハザードマップポータルサイト</a>'});
   markers=L.layerGroup().addTo(map);labels=L.layerGroup().addTo(map);
-  map.on('zoomend',()=>{live.setOpacity(map.getZoom()>13?.92:.42);draw()});
+  map.on('zoomend',()=>{fallback();draw()});
+  map.on('moveend resize',positionLabels);
+  function positionLabels(){
+    const view=map.getContainer().getBoundingClientRect();
+    for(const el of map.getContainer().querySelectorAll('.callout,.place,.sea')){
+      const rect=el.getBoundingClientRect();
+      el.style.visibility=rect.left<view.left+6||rect.right>view.right-6||rect.top<view.top+6||rect.bottom>view.bottom-28?'hidden':'';
+    }
+    updateStatus();
+  }
+  map.on('layeradd',e=>{if(labels.hasLayer(e.layer)){cancelAnimationFrame(labels.frame);labels.frame=requestAnimationFrame(positionLabels)}});
   map.on('click',e=>{if(!picking)return choose(null);setPicking(false);$('points').value=`${e.latlng.lat.toFixed(7)},${e.latlng.lng.toFixed(7)}`;$('probe').showModal()});
   L.control.scale({imperial:false,position:'bottomright'}).addTo(map);
   $('plus').onclick=()=>map.zoomIn();$('minus').onclick=()=>map.zoomOut();$('fit').onclick=()=>{choose(null);fit()};
+  live.on('tileerror',e=>{
+    if(e.coords.z!==map.getZoom())return;
+    failures.set(e.tile,e.coords);updateStatus();
+  });
+  live.on('tileunload tileload',e=>{if(failures.delete(e.tile))updateStatus()});
+  L.DomEvent.disableClickPropagation(note);
+  note.onclick=()=>{failures.clear();note.hidden=true;live.redraw()};
   map.setView([37.35,136.9],12);live.addTo(map);
-  live.on('tileerror',()=>{$('map').classList.add('offline')});
   overlay.on('tileerror',()=>{if($('tileNote'))$('tileNote').textContent='Some tiles unavailable. Blank ≠ safe.'});
 }
 function fit(){
