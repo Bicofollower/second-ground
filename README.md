@@ -4,6 +4,12 @@
 
 The Research tab opens six preset views of the frozen inventory (SHA-256 prefix `4b41b261cba9`). The brief uses fixed snapshot counts for offline charts. To regenerate the PDF, serve `brief.html`, print from Chromium at A4 and 100% scale with background graphics enabled, no browser headers or footers, and check all seven pages. If updating the inventory, review all published numbers and presets before regenerating. The PDF is distinct from the current-selection Report.
 
+## License
+
+The original Second Ground software, including its analysis and investigation-prioritization algorithms, tests and associated software documentation, is released under the [MIT License](LICENSE). Keep the copyright and permission notices when redistributing copies or substantial portions of the software.
+
+This grant does not relicense the research brief, datasets, map imagery, fonts or third-party code. Leaflet and the bundled font retain their own terms in [leaflet-LICENSE.txt](leaflet-LICENSE.txt) and [sites-OFL.txt](sites-OFL.txt). The a-masumura housing inventory is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Government records, hazard layers and terrain retain their respective source terms. See the attribution and provenance notes below before reusing data or assets.
+
 ## Research disclosure
 
 **Contributions.** Bicofollower, the solo entrant, selected the problem, directed the study and design, investigated W-44 with a separate AI assistant, tested the interface and personally ran and interpreted experiments 1–3. AI agents in Arena.ai Agent Mode performed substantial source research, data acquisition, programming and computational analysis. They ran automated checks and experiments 4–8, created the figures and drafted the brief and documentation. Both source interpretation and implementation may contain errors.
