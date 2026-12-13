@@ -14,6 +14,18 @@ Custom investigations take decimal `lat,lon` or `lat,lon,units` rows (up to 20, 
 
 The planner selects up to the chosen number of complexes, one visit each. Set the filter and priority; ties retain review order. Distances in Compare are straight-line to a selected reference, not routes or service availability. Reference coordinates: [Wajima Municipal Hospital](https://www.navitime.co.jp/poi?spot=01127-00000002534), [Anamizu General Hospital](https://mapfan.com/spots/SC3YH,J,T50). The queue's facility sort uses the farthest point within each complex from Wajima Municipal Hospital. The atlas and queue retain the 3 m study threshold; alternative thresholds and multiple exclusions are exploratory analysis only.
 
+## Experiment record · 13 December 2026
+
+The entrant ran Experiments 1–3 in the interface and supplied screenshots and interpretations. Experiments 4–8 were run by AI-assisted browser automation in Chromium using the saved snapshots, with external requests blocked. Checks against separate arithmetic on those same data test implementation, not the underlying flood model. All experiments below use the 3 m threshold and original dwelling capacity. Positive gaps mean a higher town-development share; pp = percentage points.
+
+| Experiment | Procedure and result |
+|---|---|
+| 4 · Shift | Checked all 16 matched before/after pairs. Only 100 m south reversed the capacity gap: +13.06 to −6.68 pp (26 paired points, two crossed up and two down). At 100 m east, +28.11 pp stayed unchanged (19 pairs). These are hypothetical offsets, not estimates of actual error. |
+| 5 · Missing values | Tested seven slider pairs. With 0% of unknown town-development capacity assumed at or above 3 m, raising the corresponding conventional assumption from 30% to 31% changes the gap from +0.29 to −0.08 pp. Reproduce using `100 × [(221 + 377t)/1102 − (158 + 656c)/1795]`, with t and c as fractions. This scenario includes all units, unlike the classified-only baseline. It is not an estimate of missing values. |
+| 6 · Visit budgets | Checked 1, 3, 5 and 10 visits against a separate dynamic-programming calculation. The respective plans cover 100, 259, 426 and 695 units at unknown centers. Potential range narrowing: 9.07, 23.50, 32.81 and 50.60 pp. Assumes equal cost and full resolution. |
+| 7 · History | The browser showed five reported Wajima complexes, two with no readable river band across their points: Inaya No. 1 and Uragami No. 1. See the dated evidence below. |
+| 8 · Omissions | Checked the displayed capacity gap after each of 44 single-complex exclusions. Omitting Machino No. 2 (W-08-1/2) widened the gap to +34.49 pp; omitting Yamagishi No. 2 alone reversed its sign. Keep both in the main analysis. |
+
 ## Phase 4: how much does the comparison depend on one complex?
 
 **Among the 30 centers with readable bands, omitting just one complex reverses the capacity comparison.** This diagnostic is not a reason to remove the complex. The threshold is mapped L2 river inundation depth ≥3 m at a representative point. Capacity means original dwellings associated with those points, not individually flooded homes or people.

@@ -81,7 +81,7 @@ function comparePage(){
     ['Straight-line distance',r=>distance(r)],
     ['Sediment warning',r=>warnings(r).join(', ')||(r.site==='W-47'?'Ambiguous':'No clear match')],
     ...[50,100].map(m=>[`${m} m ring`,r=>{const v=r.spatial.rings[m];return `${v.above} ≥3 m / ${v.below} below / ${v.unknown} unknown`}]),
-    ['Review status',r=>reviews[r.site]?.status||states[0]],['Sources',r=>`<a target="_blank" rel="noopener" href="${mapUrl(r)}">GSI map ↗</a><br><button class="text" data-open="${r.site}">Inspect site →</button>`]
+    ['Review status',r=>r.custom?'Not assessed':reviews[r.site]?.status||states[0]],['Sources',r=>`<a target="_blank" rel="noopener" href="${mapUrl(r)}">GSI map ↗</a><br><button class="text" data-open="${r.site}">Inspect site →</button>`]
   ].map(([label,fn])=>`<tr><th>${label}</th>${records.map(r=>`<td>${fn(r)}</td>`).join('')}</tr>`).join('')}</tbody></table></article>
   <p>¹ October report, not additive across points in the same complex. Unknown does not mean dry. Missing tiles may hide closer pixels.</p>`}`;
   for(const r of customs)if(!pins.includes(r.site))$('addSite').add(new Option(`${r.site} · ${r.complex}`,r.site));
@@ -106,6 +106,7 @@ async function investigate(){
   let rows;
   try{rows=readCoordinates($('points').value)}catch(e){$('progress').textContent=e.message;return}
   const cache=new Map(), results=[];
+  const controls=['points','upload','examplePoint','pick','runProbe'].map($);
   async function sample(k,lat,lon){
     const {x,y}=map.project([lat,lon],15).floor();
     const url=L.Util.template(tileUrl(k),{z:15,x:Math.floor(x/256),y:Math.floor(y/256)});
@@ -126,7 +127,7 @@ async function investigate(){
     if(k==='Flood')return palette[k][rgb]||'unrecognized';
     return ['warning','special'][palette[k].indexOf(rgb)]||'unrecognized';
   }
-  $('runProbe').disabled=true;$('probeResults').innerHTML='';
+  controls.forEach(el=>el.disabled=true);$('probeResults').innerHTML='';
   try{
     for(const {lat,lon,units} of rows){
       $('progress').textContent=`Checking ${results.length+1} / ${rows.length}…`;
@@ -145,7 +146,8 @@ async function investigate(){
     $('progress').textContent=`${known.length}/${rows.length} centers classified · ≥3 m: ${pct(known.length?known.filter(r=>r.flag).length/known.length:null)} by site · ${pct(units?known.reduce((n,r)=>n+r.units*r.flag,0)/units:null)} by capacity. Approximate offsets; separate from Wajima.`;
     $('probeResults').innerHTML='<button id="customExport">Export these results</button>'+customs.map(r=>`<div class="note"><b>${r.site} · ${r.complex}</b>${customInfo(r)}<div class="actions"><button data-open="${r.site}">Locate</button>${pinButton(r.site)}</div></div>`).join('');
     $('customExport').onclick=()=>download('custom');
-  }finally{$('runProbe').disabled=false}
+  }catch{$('progress').textContent='Lookup failed. Check your connection and try again.'}
+  finally{controls.forEach(el=>el.disabled=false)}
 }
 function setupTools(){
   $('newPoint').onclick=()=>$('probe').showModal();$('runProbe').onclick=investigate;
@@ -234,25 +236,28 @@ function tour(step){
   const prompts=[
     ['After the headlines','On 1 December 2026, 9,296 people still lived in constructed earthquake housing across Ishikawa. What should planners verify before long-term reuse?','Inspect W-44'],
     ['A blank is not a zero','Inaya had a reported flood. Its center has no readable river band. The two records answer different questions.','Compare counting methods'],
-    ['Count sites or homes?','Compare the same 30 classified points. The gap changes when we count original housing capacity.','Remove Yamagishi No. 2'],
-    ['One complex changes the result','Look at the sign before and after exclusion. This tests influence, not whether the complex should be removed.','Plan five visits'],
+    ['Two ways to count','Count each location once, then give larger sites more weight. The same 30 mapped points tell a different story.','Test Yamagishi No. 2'],
+    ['One complex changes the result','Temporarily leave out three points representing 175 homes. Now the two methods disagree. That’s a reason to investigate, not discard, this complex.','Plan five visits'],
     ['From evidence to action','Choose where to check missing data. Potential gains assume every selected unknown can be resolved.','Open visit report']
   ];
   if(step===5){tour(-1);report();return}
   tourStep=step;$('tour').hidden=step<0;
-  if(step<0){map.invalidateSize();return}
+  if(step<0){document.body.style.removeProperty('--tour-height');map.invalidateSize();return}
   const [heading,body,next]=prompts[step];
   $('tour').innerHTML=`<b>${step+1}/5 · ${heading}</b><span>${body}</span>${step?'<button id="prevStep">Back</button>':''}<button id="nextStep">${next} →</button><button aria-label="End tour" id="endTour">×</button>`;
   $('nextStep').onclick=()=>tour(step+1);$('endTour').onclick=()=>tour(-1);
+  document.body.style.setProperty('--tour-height',`${$('tour').offsetHeight}px`);
   if(step)$('prevStep').onclick=()=>tour(step-1);
   if(step<2){
     go('atlas');mode='flood';document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));
     Object.values(layers).forEach(layer=>layer.remove());legend();reset();
-    if(step)choose(sites.find(r=>r.site==='W-44'));
+    if(step){radius=100;choose(sites.find(r=>r.site==='W-44'))}
   }else if(step<4){
-    threshold=3;weight='capacity';extra=[];omit=step===3?'山岸町第2団地':'';go('analysis');
+    threshold=3;weight='capacity';shift=12;assumptions.town=assumptions.conventional=0;extra=[];omit=step===3?'山岸町第2団地':'';go('analysis');
   }else{limit=5;scope='all';sort='gain';go('queue')}
   window.scrollTo(0,0);
+  if(window.innerWidth<=760 && step===1)$('detail').scrollIntoView({block:'start'});
+  $('nextStep').focus({preventScroll:true});
 }
 const forReview=r=>r.report && Object.values(r.report.centers).every(b=>['transparent','missing_404','unrecognized'].includes(b));
 function key(r){
@@ -471,6 +476,17 @@ function restoreCode(code){
   threshold=+t;weight=m;shift=+s;assumptions.town=+u;assumptions.conventional=+w;
   omit='';extra=[...new Set(cuts)];go('analysis');
 }
+function explainGap(b,names){
+  const {site,capacity}=b.gapPP;
+  const direction=n=>Math.abs(n)<1e-9?'Equal shares':n>0?'Town-development higher':'Conventional higher';
+  const t=b.town,c=b.conventional;
+  const opposite=site*capacity<0;
+  const heading=!t.site.flagged&&!c.site.flagged?'No classified center reaches this depth. That does not establish safety.':opposite?'The two methods point in opposite directions':Math.abs(site-capacity)<1e-9?'Both methods give the same gap':`Counting homes ${Math.abs(capacity)<Math.abs(site)?'narrows':'widens'} the gap by ${Math.abs(Math.abs(site)-Math.abs(capacity)).toFixed(2)} percentage points`;
+  const selection=names.length===1&&names[0]==='山岸町第2団地'?'Without Yamagishi No. 2':names.length?`After excluding ${names.length} complexes`:'All complexes included';
+  const why=opposite?`At or above ${threshold} m: ${t.site.flagged} of ${t.site.classified} town-development sites (${fmt(t.capacity.flagged)} of ${fmt(t.capacity.classified)} units) versus ${c.site.flagged} of ${c.site.classified} conventional sites (${fmt(c.capacity.flagged)} of ${fmt(c.capacity.classified)} units). The groups switch places because sites vary in size.`:'Each location counts once by site. By capacity, a location with 100 homes has ten times the weight of one with 10 homes.';
+  const cards=['site','capacity'].map(k=>`<button data-weight="${k}" aria-pressed="${weight===k}"><span>${k==='site'?'By site':'By capacity'}</span><strong>${pp(b.gapPP[k])}</strong><span>${direction(b.gapPP[k])}</span></button>`).join('');
+  return `<div class="interpret" aria-live="polite"><small>${selection} · ≥ ${threshold} m</small><h2>${heading}</h2><div class="gapCards">${cards}</div><p>${why}</p><p class="muted">${t.site.classified+c.site.classified} sites with a mapped depth · ${t.site.missing+c.site.missing} unknown, excluded from both calculations.</p></div>`;
+}
 function researchTools(a,all,names){
   experimentNames=new Set(names);
   const b=a.baseline, m=weight;
@@ -483,7 +499,8 @@ function researchTools(a,all,names){
   const same=x=>100*(['town','conventional'].map(k=>{const v=b[k][m];return (v.flagged+x*v.missing)/v.total}).reduce((a,b)=>a-b));
   const reversals=ordered.filter(c=>c.influence.result.gapPP[m]*b.gapPP[m]<0);
   $('analysis').querySelector('article').insertAdjacentHTML('afterend',`<article><h2>Which complexes change the conclusion?</h2><p>Remove one additional complex at a time. The bars show how much the ${m} gap moves, not danger. Select a row to apply that exclusion.</p><div class="note">${reversals.length} of ${ordered.length} omissions reverse the sign. ${reversals.slice(0,2).map(c=>`${c.name}: ${pp(c.influence.result.gapPP[m])}`).join(' · ')}</div><div class="robust">${ordered.map(swing).join('')}</div></article>`);
-  $('analysis').querySelector('h1').insertAdjacentHTML('afterend',`<div class="plan headlineStats"><b>${names.length?'Classified gap by '+m+' · before → after exclusion':'Classified gap · sites → housing capacity'}</b><strong class="bigGap">${names.length?`${pp(all.baseline.gapPP[m])} → ${pp(b.gapPP[m])}`:`${pp(b.gapPP.site)} → ${pp(b.gapPP.capacity)}`}</strong><p>${b.town.site.classified+b.conventional.site.classified} classified points · ${b.town.site.missing+b.conventional.site.missing} unknown · town-development minus conventional. ${names.length&&b.gapPP[m]*all.baseline.gapPP[m]<0?'The direction reverses. This is an influence test, not a reason to discard data.':'A positive gap means the town-development share is higher.'}</p></div>`);
+  $('analysis').querySelector('h1').insertAdjacentHTML('afterend',explainGap(b,names));
+  if(names.length)$('analysis').querySelector('.interpret').insertAdjacentHTML('beforeend',`<p><b>${m==='site'?'Site':'Capacity'} gap: ${pp(all.baseline.gapPP[m])} → ${pp(b.gapPP[m])}.</b> ${b.gapPP[m]*all.baseline.gapPP[m]<0?'The higher share switches groups. ':''}This tests how much the result depends on the excluded data, not whether those records should be removed.</p>`);
   $('analysis').querySelector('article .note').insertAdjacentHTML('beforeend',`<p>${b.boundsPP[m][0]<0&&b.boundsPP[m][1]>0?'Unclassified points could reverse which group has the larger share.':'The extremes do not span both signs.'}</p>`);
   $('whatif').insertAdjacentHTML('afterend',`<p>Classified only: ${pp(b.gapPP[m])}<br>All unknowns below: ${pp(same(0))}<br>All unknowns at or above: ${pp(same(1))}</p>`);
   $('analysis').insertAdjacentHTML('beforeend',`<article><h2>Reproduce this experiment</h2><p>Dataset ${version}. Save locally or share a link with these settings only. Notes and custom pins are never shared.</p><div class="toolsRow"><input id="saveName" maxlength="50" placeholder="Scenario name" aria-label="Scenario name"><button id="store">Save scenario</button><button id="share">Share link</button></div><input id="shareURL" readonly hidden aria-label="Experiment URL"><div id="stored"></div></article>`);
@@ -506,11 +523,12 @@ function researchTools(a,all,names){
 function analysis(){
   const {a,all,names}=experiment();
   const b=a.baseline,s=a.shifts[shift],m=weight;
-  $('analysis').innerHTML=`<small>WAJIMA · ${a.review.length} COMPLEXES · INDEPENDENT OF EXPLORER FILTERS</small><h1>Does counting homes change the picture?</h1><p>Compare the share of classified locations at ≥3 m modeled depth with the share of original housing capacity at those locations.</p>
+  $('analysis').innerHTML=`<small>WAJIMA · ${a.review.length} COMPLEXES · INDEPENDENT OF EXPLORER FILTERS</small><h1>Does counting homes change the picture?</h1><p>We subtract the conventional share from the town-development share. The difference is in <b>percentage points (pp)</b>. A minus sign means the conventional share is higher.</p>
   <article><div class="between"><h2>Exposure comparison</h2><div class="segmented"><button data-weight="site" class="${m==='site'?'active':''}">By site</button><button data-weight="capacity" class="${m==='capacity'?'active':''}">By capacity</button></div></div>
-  <label for="omit">Exclude a complex to test its influence</label><select id="omit"><option value="">Keep all locations</option><option value="area">Exclude all Yamagishi</option>${full.review.map(c=>`<option value="${c.name}">${c.ids.join(', ')} · ${c.name}</option>`).join('')}</select><p> </p>
+  <p>${m==='site'?`What share of locations have a modeled depth of at least ${threshold} m at the sampled point? Every site counts once.`:`What share of original dwellings belong to locations with a modeled depth of at least ${threshold} m? This counts housing capacity, not people or flooded homes.`}</p>
+  <label for="omit">Temporarily exclude a complex to test its influence</label><select id="omit"><option value="">Keep all locations</option><option value="area">Exclude all Yamagishi</option>${full.review.map(c=>`<option value="${c.name}">${c.ids.join(', ')} · ${c.name}</option>`).join('')}</select>
   ${['town','conventional'].map(k=>{let v=b[k][m];return `<div class="between"><div><b>${groupName[k]}</b><div class="muted">${fmt(v.flagged)} of ${fmt(v.classified)} classified ${m==='site'?'points':'units'} · ${fmt(v.missing)} unknown</div></div><span class="metric">${pct(v.share)}</span></div><div class="bar"><span style="width:${v.share*100}%"></span></div>`}).join('')}
-  <div class="note"><b>${pp(b.gapPP[m])} gap</b> · town-development minus conventional${omit?` (all locations: ${pp(full.baseline.gapPP[m])})`:''}<br>With unknowns assigned to opposite extremes: ${b.boundsPP[m].map(pp).join(' to ')}. These are not confidence intervals.</div><p>pp = percentage points. Capacity counts dwellings at a sampled point, not individual homes that flooded.</p><button class="text" id="example">${omit?'Restore all locations':'Try excluding Yamagishi No. 2'} →</button></article>
+  <div class="note"></div><details><summary>How should I read these numbers?</summary><p>A site is one mapped construction location. A complex can include several sites. Town-development housing was intended for possible long-term use; conventional housing generally for removal.</p><p>A threshold of ${threshold} m includes the bands starting at ${threshold} m or deeper. A reading applies to a representative point, not every building. A higher share does not establish that a housing type causes flooding or is generally more vulnerable.</p><p>For planning, count sites to understand how widespread a classification is. Count capacity to see how many original units are associated with those points. Use both when developments vary in size.</p></details><button class="text" id="example">${names.length?'Restore all locations':'Try excluding Yamagishi No. 2'} →</button></article>
   <article><h2>Test a location shift</h2><p>Move every point in the same direction. Only locations with a readable depth at both positions enter this comparison.</p><select id="scenario" aria-label="Offset scenario">${a.shifts.map((v,i)=>`<option value="${i}">${v.radius} m · ${compass[v.bearing/45]}</option>`).join('')}</select><p>${s.paired} matched points · ${s.excluded} excluded · ${s.up} moved above or to 3 m · ${s.down} moved below</p><b>Matched gap: ${pp(s.base.gapPP[m])} → ${pp(s.moved.gapPP[m])}</b><p>Hypothetical displacement, not evidence of actual coordinate error.</p></article>`;
   $('omit').value=omit;$('scenario').value=shift;
   $('analysis').querySelector('article').insertAdjacentHTML('afterbegin',`<div class="gridTools"><label>Depth threshold <select id="threshold">${[0.5,3,5].map(t=>`<option value="${t}">≥ ${t} m</option>`).join('')}</select></label><button class="chip" id="restore">Reset experiment</button></div>`);
@@ -518,8 +536,10 @@ function analysis(){
   $('restore').onclick=()=>{extra=[];omit='';threshold=3;weight='site';shift=12;assumptions.town=assumptions.conventional=0;analysis()};
   $('omit').insertAdjacentHTML('afterend',`<details><summary>Exclude additional complexes (${extra.length})</summary><div class="cut">${full.review.map((c,i)=>`<label class="check"><input type="checkbox" data-cut="${i}" ${extra.includes(c.name)?'checked':''}>${c.name} · ${c.units}</label>`).join('')}</div><button class="chip" id="applyCuts">Apply exclusions</button><p id="cutError"></p></details>`);
   $('applyCuts').onclick=()=>{const previous=extra;extra=[...document.querySelectorAll('[data-cut]:checked')].map(e=>full.review[e.dataset.cut].name);const b=experiment().a.baseline;if(!b.town.site.classified||!b.conventional.site.classified){extra=previous;$('cutError').textContent='Keep classified sites in both groups.';return}analysis()};
-  $('analysis').querySelector('article .note').innerHTML=`<b>${pp(b.gapPP[m])} gap</b> · town-development minus conventional. All complexes: ${pp(all.baseline.gapPP[m])}.<br>Extreme missing-data bounds: ${b.boundsPP[m].map(pp).join(' to ')}. Not confidence intervals.<br>Excluded: ${names.join(', ')||'None'}.`;
-  for(const p of $('analysis').querySelectorAll('p'))p.textContent=p.textContent.replaceAll(/\b3 m/g,threshold+' m');
+  $('analysis').querySelector('article .note').innerHTML=`<b>${pct(b.town[m].share)} − ${pct(b.conventional[m].share)} ≈ ${pp(b.gapPP[m])}</b><p>With the missing values included, the gap could range from ${b.boundsPP[m].map(pp).join(' to ')}. These are extremes, not predictions: assign all unknowns in one group above the threshold and all in the other below, then swap.</p>Excluded: ${names.join(', ')||'None'}.`;
+  const shiftCard=$('analysis').querySelector('article:last-child');
+  shiftCard.querySelectorAll('p').forEach(p=>p.textContent=p.textContent.replaceAll(/\b3 m/g,threshold+' m'));
+  shiftCard.querySelector('b').insertAdjacentHTML('afterend',`<p>Left: original coordinates. Right: the same ${s.paired} points shifted ${s.radius} m ${compass[s.bearing/45]}. ${s.base.gapPP[m]==null?'A group has no comparable data.':s.base.gapPP[m]*s.moved.gapPP[m]<0?'The higher share switches groups.':'Use this matched starting value, not the overall gap above.'}</p>`);
   $('analysis').insertAdjacentHTML('beforeend',`<article><h2>What if the blanks were known?</h2><p>Assume a share of unclassified ${m==='site'?'points':'housing capacity'} meets the 3 m threshold. This hypothetical calculation includes all ${omit?'remaining ':''}${m==='site'?'sites':'units'} and never changes the data.</p>${Object.keys(assumptions).map(k=>`<label for="${k}">${groupName[k]} · ${fmt(b[k][m].missing)} unknown · <output id="${k}Val"></output></label><input type="range" min="0" max="100" id="${k}" value="${assumptions[k]}">`).join('')}<div class="note" id="whatif" aria-live="polite"></div><p>Scenario shares are continuous assumptions, not assignments to specific sites or probabilities.</p></article>`);
   function update(){
     const [town,conventional]=Object.keys(assumptions).map(k=>{
@@ -530,7 +550,7 @@ function analysis(){
   }
   $('town').oninput=$('conventional').oninput=update;update();
   $('analysis').lastElementChild.querySelector('p').textContent=$('analysis').lastElementChild.querySelector('p').textContent.replace('3 m',threshold+' m');
-  $('example').onclick=()=>{extra=[];if(!omit)weight='capacity';omit=omit?'':'山岸町第2団地';analysis()};
+  $('example').onclick=()=>{extra=[];if(!names.length)weight='capacity';omit=names.length?'':'山岸町第2団地';analysis();window.scrollTo(0,0)};
   $('omit').onchange=e=>{extra=[];omit=e.target.value;analysis()};$('scenario').onchange=e=>{shift=+e.target.value;analysis()};
   researchTools(a,all,names);
 }
@@ -580,7 +600,7 @@ function download(view){
       const v=a.baseline[g][weight];const n=v.flagged+assumptions[g]*v.missing/100;
       data.push([omit,weight,`assume ${assumptions[g]}% of unknowns flagged`,g,n,v.total,v.missing,100*(shares[0]-shares[1])]);
     }
-  }else data=[['id','complex','type','original_units','longitude','latitude','modeled_depth_m','october_2024_complex_report','sensitivity','sediment_matches','review','notes','official_map'],...(activePage==='methods'?sites:activePage==='compare'?pinned():visible).map(r=>[r.site,r.complex,r.group,r.units,...r.coordinates,r.l2,r.report?'listed':'not listed',r.spatial.status,warnings(r).join(';'),reviews[r.site]?.status||states[0],reviews[r.site]?.note||'',mapUrl(r)])];
+  }else data=[['id','complex','type','original_units','longitude','latitude','modeled_depth_m','october_2024_complex_report','sensitivity','sediment_matches','review','notes','official_map'],...(activePage==='methods'?sites:activePage==='compare'?pinned():visible).map(r=>[r.site,r.complex,r.group||'custom',r.units,...r.coordinates,r.l2,r.custom?'not assessed':r.report?'listed':'not listed',r.spatial.status,warnings(r).join(';')||(r.site==='W-47'?'ambiguous':'no confirmed match'),r.custom?'not assessed':reviews[r.site]?.status||states[0],reviews[r.site]?.note||'',mapUrl(r)])];
   if(activePage==='analysis')data.forEach((row,i)=>row.push(i?threshold:'threshold_m'));
   if(activePage==='queue')data.forEach((row,i)=>row.push(i?sort:'priority',i?scope:'filter',i?(complexDistance(queueItems()[i-1])/1000).toFixed(2):'farthest_wajima_hospital_km'));
   if(activePage==='queue'){
@@ -591,16 +611,22 @@ function download(view){
     return '"'+prefix+String(v??'').replaceAll('"','""')+'"';
   }).join(',')).join('\r\n');
   const file=`wajima-${view==='custom'?'custom':activePage}.csv`;
-  $('preview').value=value;$('csvInfo').textContent=`${file} · ${data.length-1} records`;
+  let current=value,filename=file;
+  function showFormat(format){
+    $('preview').value=current;$('csvInfo').textContent=`${filename} · ${data.length-1} records`;
+    $('csvTitle').textContent='Export '+format;$('copy').textContent='Copy '+format;
+    $('saveFile').textContent='Download '+format;$('preview').setAttribute('aria-label',format+' data');
+    $('feedback').textContent='';
+  }
+  showFormat('CSV');
   $('gis')?.remove();
   if(activePage==='atlas'&&view!=='custom'){
     $('saveFile').insertAdjacentHTML('afterend','<button class="chip" id="gis">GeoJSON</button>');
     $('gis').onclick=()=>{
       const ids=new Set(visible.map(r=>r.site));
-      const output={type:'FeatureCollection',version,attribution:'a-masumura CC BY 4.0, filtered and reprojected by Second Ground; MLIT/GSI hazard portal. Null flag = unclassified. 1 = modeled depth at least 3 m.',features:snapshot.features.filter(f=>ids.has(f.id))};
-      const json=JSON.stringify(output,null,2);$('preview').value=json;
-      const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json],{type:'application/geo+json'}));a.download='wajima-selection.geojson';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
-      $('feedback').textContent='GeoJSON requested. Select the preview text if downloading is blocked.';
+      if(filename!==file){current=value;filename=file;showFormat('CSV');$('gis').textContent='GeoJSON';return}
+      const output={type:'FeatureCollection',version,attribution:'a-masumura CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ https://github.com/a-masumura/R06-Noto-Peninsula-EQ-temporary-housing/tree/791165862f4748e926387937b6ddc317a5ca0bc5, filtered and reprojected by Second Ground; MLIT/GSI hazard portal https://disaportal.gsi.go.jp/maps/. Null flag = unclassified. 1 = modeled depth at least 3 m.',features:snapshot.features.filter(f=>ids.has(f.id))};
+      current=JSON.stringify(output,null,2);filename='wajima-selection.geojson';showFormat('GeoJSON');$('gis').textContent='CSV';
     };
   }
   $('feedback').textContent='';$('csv').showModal();
@@ -610,9 +636,10 @@ function download(view){
     catch{$('feedback').textContent='Text selected. Press Ctrl+C or ⌘C, or use the Copy menu.'}
   };
   $('saveFile').onclick=()=>{
-    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',value],{type:'text/csv;charset=utf-8'}));a.download=file;
+    const blob=filename===file?new Blob(['\ufeff',value],{type:'text/csv;charset=utf-8'}):new Blob([current],{type:'application/geo+json'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;
     document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
-    $('feedback').textContent='Download requested. If nothing happens, use Copy CSV.';
+    $('feedback').textContent='Download requested. If nothing happens, use Copy.';
   };
 }
 async function init(){
