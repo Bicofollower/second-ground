@@ -1,5 +1,21 @@
 # Second Ground | Wajima hazard and uncertainty audit
 
+**After the Headlines: The Long-Term Vulnerability of Temporary Housing** · [Read the seven-page brief](https://bicofollower.github.io/second-ground/brief.html) · [PDF](second-ground.pdf) · [Reproduce the findings](https://bicofollower.github.io/second-ground/#research)
+
+The Research tab opens six preset views of the frozen inventory (SHA-256 prefix `4b41b261cba9`). The brief uses fixed snapshot counts for offline charts. To regenerate the PDF, serve `brief.html`, print from Chromium at A4 and 100% scale with background graphics enabled, no browser headers or footers, and check all seven pages. If updating the inventory, review all published numbers and presets before regenerating. The PDF is distinct from the current-selection Report.
+
+## Research disclosure
+
+**Contributions.** Bicofollower, the solo entrant, selected the problem, directed the study and design, investigated W-44 with a separate AI assistant, tested the interface and personally ran and interpreted experiments 1–3. AI agents in Arena.ai Agent Mode performed substantial source research, data acquisition, programming and computational analysis. They ran automated checks and experiments 4–8, created the figures and drafted the brief and documentation. Both source interpretation and implementation may contain errors.
+
+**Design and scope.** This exploratory study was not preregistered. The W-44 investigation helped shape the questions. Wajima was a manageable case with documented flooding, not a representative sample. The 3 m boundary follows prior research; 0.5 and 5 m are alternative mapped band boundaries, not safety criteria. The 50 and 100 m offsets probe nearby bands, not measured coordinate errors. Five visits illustrate a budget, not a government plan. The optimizer does not model travel, access, resident welfare or response needs.
+
+**Prior work.** [Funamoto and Matsumoto](https://doi.org/10.11361/journalcpij.61.2130) compared mapped exposure by housing type. [Hokkoku Shimbun](https://www.hokkoku.co.jp/articles/-/2231297) reported counts in broad hazard areas, not our 3 m comparison. Our targeted search was not systematic. We combine sensitivity analysis, historical evidence and review planning; we claim neither the first hazard overlay nor the first dwelling count.
+
+**Limits.** Reproducing 884 samples from the same source checks implementation, not model accuracy. No field survey, independent peer review or institutional evaluation was conducted. These descriptive results do not establish causation, statistical significance, individual risk or site conversion status.
+
+**Reused materials.** Leaflet (`leaflet-LICENSE.txt`), the bundled font (`sites-OFL.txt`), derived terrain, public hazard layers and the attributed community inventory are third-party materials. See Research for provenance.
+
 ## Interactive workspace
 
 **Two-minute path:** Explorer → Take the 2-minute tour → inspect W-44 → compare counting methods → omit Yamagishi No. 2 → plan five visits → open the report. These steps use the local Wajima snapshots even if external tiles fail. The tour sets the current comparison and visit controls; save experiments before starting. Reports are investigation aids, never a decision to relocate. Source details and the reuse checklist live in each fixed site's drawer.
@@ -8,7 +24,7 @@
 
 Analysis includes a leave-one-complex-out chart and saved experiments. Share links encode the inventory hash prefix, threshold, weighting, offset scenario, missingness assumptions and excluded IDs, not notes. Use the same site and snapshot. The link does not publish the website. Explorer GeoJSON contains the filtered inventory and original center classifications, not personal notes, custom locations or hypothetical scenarios.
 
-Serve the static app over HTTPS or localhost. No build step. Explorer, Compare, Analysis, Review queue and Methods use the local snapshots. **Report** follows the current selection or plan; use Print / Save PDF or Copy. Exports can include browser-local notes. Do not enter personal information. The Japanese option translates navigation and key controls; some explanations and reports remain in English.
+Serve the static app over HTTPS or localhost. No build step. Explorer, Compare, Analysis, Review queue and Research use the local snapshots. **Report** follows the current selection or plan; use Print / Save PDF or Copy. Exports can include browser-local notes. Do not enter personal information. The Japanese option translates navigation and key controls; some explanations and reports remain in English.
 
 Custom investigations take decimal `lat,lon` or `lat,lon,units` rows (up to 20, 10 KB file). Use public locations in Japan. Files are read locally, but live requests disclose approximate areas to GSI. Uploaded data is session-only, excluded from the published cohort and replaced by the next lookup. Flood samples use live z15 pixels with approximate compass offsets, not the frozen geodesic study data. Unavailable layers are unknown. No historical event linkage for custom sites. Avoid interpreting overlay blends as official point classifications.
 

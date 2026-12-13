@@ -2,7 +2,7 @@ import {loadSites, analyze, readCoordinates, thresholdRows} from './analysis.mjs
 
 const $=id=>document.getElementById(id);
 const japanese={
-  'Explorer':'地図','Compare':'比較','Analysis':'分析','Review queue':'調査計画','Methods':'手法','Report':'報告書','Export CSV':'CSV出力','ISHIKAWA, JAPAN':'石川県','Wajima City':'輪島市',
+  'Explorer':'地図','Compare':'比較','Analysis':'分析','Review queue':'調査計画','Research':'研究','Report':'報告書','Export CSV':'CSV出力','ISHIKAWA, JAPAN':'石川県','Wajima City':'輪島市',
   'Explore flood evidence at temporary housing built after the Noto earthquake.':'能登半島地震後の仮設住宅について、浸水想定と実際の被害記録を確認できます。',
   '＋ Investigate a location or CSV':'＋ 地点・CSVを調べる','Find a site by name or ID':'団地名・IDで検索','All housing types':'全ての住宅種別','All flood bands':'全ての浸水区分','Town-development':'まちづくり型','Conventional':'従来型','3 m or more':'3 m以上','Below 3 m':'3 m未満','Unclassified':'判定不能','Flood reported':'浸水記録あり','Mixed samples':'区分が混在','Reset filters':'リセット',
   'Flood depth':'浸水深','Sediment':'土砂災害','History':'被害記録','Manage layers →':'地図レイヤー →','Show GSI flood layer':'洪水浸水想定区域を表示','Map key +':'凡例 ＋','Map key −':'凡例 −','Modeled river depth':'河川の想定浸水深','Number = grouped sites':'数字は地点数','Flooding reported':'浸水記録あり','Not listed':'記載なし','Reported':'記録あり','Warning color':'警戒区域の色','No clear match':'判定不能','No match':'該当色なし','Sediment warning zones':'土砂災害警戒区域','September 2024 · complex':'2024年9月・団地単位',
@@ -248,16 +248,20 @@ function tour(step){
   $('nextStep').onclick=()=>tour(step+1);$('endTour').onclick=()=>tour(-1);
   document.body.style.setProperty('--tour-height',`${$('tour').offsetHeight}px`);
   if(step)$('prevStep').onclick=()=>tour(step-1);
-  if(step<2){
+  finding(['overview','inaya','weight','omit','plan'][step]);
+  $('nextStep').focus({preventScroll:true});
+}
+function finding(id){
+  if(id==='overview'||id==='inaya'){
     go('atlas');mode='flood';document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));
     Object.values(layers).forEach(layer=>layer.remove());legend();reset();
-    if(step){radius=100;choose(sites.find(r=>r.site==='W-44'))}
-  }else if(step<4){
-    threshold=3;weight='capacity';shift=12;assumptions.town=assumptions.conventional=0;extra=[];omit=step===3?'山岸町第2団地':'';go('analysis');
+    if(id==='inaya'){radius=100;choose(sites.find(r=>r.site==='W-44'))}
+  }else if(id!=='plan'){
+    threshold=3;weight='capacity';shift=12;assumptions.town=0;assumptions.conventional=id==='missing'?30:0;extra=[];omit=id==='omit'?'山岸町第2団地':'';go('analysis');
   }else{limit=5;scope='all';sort='gain';go('queue')}
   window.scrollTo(0,0);
-  if(window.innerWidth<=760 && step===1)$('detail').scrollIntoView({block:'start'});
-  $('nextStep').focus({preventScroll:true});
+  if(window.innerWidth<=760 && id==='inaya')$('detail').scrollIntoView({block:'start'});
+  if(id==='shift'||id==='missing')$(id==='shift'?'scenario':'whatif').closest('article').scrollIntoView({block:'center'});
 }
 const forReview=r=>r.report && Object.values(r.report.centers).every(b=>['transparent','missing_404','unrecognized'].includes(b));
 function key(r){
@@ -656,7 +660,12 @@ async function init(){
   $('loading').hidden=true;document.querySelector('main').hidden=false;
   initMap();filter();legend();setupTools();
   $('startTour').onclick=()=>tour(0);$('eventView').onclick=eventView;
-  function shared(){if(location.hash.startsWith('#experiment='))restoreCode(new URLSearchParams(location.hash.slice(1)).get('experiment'))}
+  function shared(){
+    const params=new URLSearchParams(location.hash.slice(1));
+    if(params.has('experiment'))restoreCode(params.get('experiment'));
+    else if(location.hash==='#research'){tour(-1);go('methods')}
+    else if([...document.querySelectorAll('[data-finding]')].some(b=>b.dataset.finding===params.get('finding'))){tour(-1);finding(params.get('finding'))}
+  }
   window.addEventListener('hashchange',shared);shared();
   $('query').oninput=filter;$('type').onchange=filter;$('depth').onchange=filter;$('reset').onclick=reset;$('export').onclick=download;
   document.addEventListener('click',e=>{
@@ -667,6 +676,7 @@ async function init(){
       persist();if(activePage==='compare')comparePage();else document.querySelectorAll('[data-pin]').forEach(el=>el.outerHTML=pinButton(el.dataset.pin));
     }
     if(d.page){tour(-1);go(d.page)}
+    if(d.finding){tour(-1);finding(d.finding)}
     if(d.omitId){extra.push(sites.find(r=>r.site===d.omitId).complex);const b=experiment().a.baseline;if(!b.town.site.classified||!b.conventional.site.classified){extra.pop();return}analysis();window.scrollTo(0,0)}
     if(d.site)choose(sites.find(r=>r.site===d.site));
     if(d.open){$('evidence').close();$('probe').close();tour(-1);go('atlas');reset();choose(allSites().find(r=>r.site===d.open))}

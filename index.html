@@ -9,7 +9,7 @@
 <body>
 <header>
   <div class="brand"><svg width="37" height="39" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round"><path d="M2 13 19 4l17 9-17 9z"/><path d="m2 20 17 9 17-9M2 27l17 9 17-9"/><path d="m12 13 7-3.5 7 3.5-7 3.5z" fill="currentColor" stroke="none"/></svg>Second Ground</div>
-  <nav><button data-page="atlas" class="active" data-icon="map">Explorer</button><button data-page="compare" data-icon="compare">Compare <span id="saved"></span></button><button data-page="analysis" data-icon="bars">Analysis</button><button data-page="queue" data-icon="list">Review queue</button><button data-page="methods" data-icon="book">Methods</button></nav>
+  <nav><button data-page="atlas" class="active" data-icon="map">Explorer</button><button data-page="compare" data-icon="compare">Compare <span id="saved"></span></button><button data-page="analysis" data-icon="bars">Analysis</button><button data-page="queue" data-icon="list">Review queue</button><button data-page="methods" data-icon="book">Research</button></nav>
   <div class="pair utilities"><button id="language" title="Japanese controls · 日本語">JP</button><button id="reportBtn">Report</button><button id="export" class="primary" data-icon="download">Export CSV</button></div>
 </header>
 <div id="loading" role="status">Loading Wajima records…</div>
@@ -42,7 +42,23 @@
   <section id="analysis" class="page" hidden></section>
   <section id="queue" class="page" hidden></section>
   <section id="methods" class="page" hidden>
-    <small>METHODS & SOURCES</small><h1>What happens after the headlines?</h1>
+    <small>RESEARCH BRIEF · WAJIMA · 13 DEC 2026</small><h1>The long-term vulnerability of temporary housing</h1>
+    <p>Which records should planners check before long-term reuse? Of 52 construction locations, 22 have no readable river depth at their center. How we handle those blanks can change which housing type appears more exposed.</p>
+    <div class="actions"><a class="briefLink" href="second-ground.pdf" download>Download brief · 7 pages · PDF ↓</a><a href="brief.html" target="_blank" rel="noopener">Read online ↗</a><a href="brief.html#disclosure" target="_blank" rel="noopener">Limitations &amp; AI use ↗</a></div>
+    <article id="findings"><small>REPRODUCE THE FINDINGS</small><p>These shortcuts replace the current view or experiment. Save any scenario you want to keep first. The comparison subtracts conventional from town-development shares at a modeled depth of at least 3 m.</p>
+      <div><section><h2>01 · A flood at a blank point</h2><p>One dwelling at W-44 had reported above-floor flooding. Its center has no readable river band. The historical record describes the complex, not a specific map pixel.</p></section><button data-finding="inaya">Inspect W-44 →</button></div>
+      <div><section><h2>02 · Counting homes narrows the gap</h2><p>Among 30 classified locations, the difference falls from +30.00 percentage points by site to +16.61 by original capacity.</p></section><button data-finding="weight">Compare weights →</button></div>
+      <div><section><h2>03 · One complex changes the sign</h2><p>Set aside Yamagishi No. 2 and the capacity gap becomes −5.51 points. The site gap stays positive. This tests influence, not whether the complex belongs.</p></section><button data-finding="omit">Test omission →</button></div>
+      <div><section><h2>04 · A 100 m shift south</h2><p>For the same 26 readable pairs, the capacity gap moves from +13.06 to −6.68 points. This is a hypothetical shift, not a measured error.</p></section><button data-finding="shift">Test coordinates →</button></div>
+      <div><section><h2>05 · A ranking that depends on blanks</h2><p>Assume 0% of unknown town-development capacity meets the threshold. Move the conventional assumption from 30% to 31% and watch the sign change.</p></section><button data-finding="missing">Test assumptions →</button></div>
+      <div><section><h2>06 · Five records to check first</h2><p>Five is an illustrative budget. At equal cost, fully resolving these five complexes would narrow the range by 32.81 points. This ranks information gain, not danger or emergency needs.</p></section><button data-finding="plan">Plan five visits →</button></div>
+    </article>
+    <small>METHODS & SOURCES</small>
+    <article><h2>What this study can establish</h2>
+    <p>We chose Wajima for its documented flooding and manageable scope. This exploratory study was not preregistered. Its questions evolved with the W-44 investigation. It cannot establish causation, statistical significance or a ranking for Japan.</p>
+    <p>The 3 m cutoff matches a published comparison, not a safety standard. The 0.5 and 5 m tests use other band boundaries. Automated checks reproduced 884 samples from the same source, not the accuracy of the coordinates or model. There was no field survey, peer review or institutional evaluation.</p>
+    <p><a href="https://www.hokkoku.co.jp/articles/-/2231297">Hokkoku Shimbun</a> already reported Wajima dwelling counts in broad hazard areas. Our targeted review was not exhaustive. We combine existing maps with sensitivity tests, historical reports and review planning, without claiming the first overlay or dwelling count.</p>
+    <details><summary>Who did the work?</summary><p>Bicofollower selected the problem, directed design, investigated W-44 with a separate AI assistant, tested the app and ran and interpreted experiments 1–3. AI agents in Arena.ai Agent Mode performed much of the research, data collection, coding and analysis. They ran automated checks and experiments 4–8, made the charts and drafted the brief. Errors remain possible.</p></details></article>
     <article id="chronology"><h2>From emergency shelter to long-term housing</h2>
     <ol><li><b>January 2024</b> · <a href="https://www.asahi.com/ajw/articles/15100662">The Noto earthquake</a> displaces families.</li>
     <li><b>September 2024</b> · <a href="https://www.pref.ishikawa.lg.jp/saigai/documents/higaihou_21.pdf#page=10">Above-floor flooding</a> is documented at six temporary housing complexes.</li>
